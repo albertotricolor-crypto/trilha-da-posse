@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trilha da Posse — Concursos que ensinam jogando</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header>
+ <div class="logo">🎯 Trilha da <span>Posse</span></div>
+ <nav>
+  <button data-view="inicio" class="ativo">Início</button>
+  <button data-view="treino">Treinar</button>
+  <button data-view="aprender">Aprender</button>
+  <button data-view="rotina">Minha rotina</button>
+  <button data-view="mapas">Mapas</button>
+  <button data-view="bancas">Bancas</button>
+  <button data-view="pack">Pack</button>
+ </nav>
+ <div class="hud"><span id="hud-xp">⭐ 0 XP</span><span id="hud-nivel">Nível 1</span><span id="hud-streak">🔥 0 dias</span></div>
+</header>
+<main>
+<section id="view-inicio" class="view ativo">
+ <div class="hero">
+  <h1>Questões de concurso que <em>ensinam</em> — como um jogo.</h1>
+  <p>Treino rápido, lições interativas de preencher, revisão automática do que você errou, rotina montada pelo peso da prova e mapa de calor de cada concurso. Bacen, Receita, ANPD e BNB num lugar só.</p>
+  <div class="hero-btns"><button class="cta" onclick="ir('treino');treinoRapido()">▶ Treino rápido · 5 questões</button>
+  <button class="cta2" onclick="ir('rotina')">Montar minha rotina</button></div>
+  <p class="mini">Material original de revisão. Sem vínculo com bancas ou órgãos. Confira sempre o edital e suas retificações.</p>
+ </div>
+ <h2>Escolha seu concurso</h2>
+ <div id="concursos" class="grid"></div>
+ <h2>Seu progresso por matéria</h2>
+ <div id="progresso"></div>
+ <div id="revisao-box"></div>
+</section>
+
+<section id="view-treino" class="view">
+ <h2>Treinar</h2>
+ <div class="filtros">
+  <label>Matéria <select id="f-area"><option value="">Todas</option></select></label>
+  <label>Banca <select id="f-banca"><option value="">Todas</option><option>FGV</option><option>Cebraspe</option><option>Ambas</option></select></label>
+  <button class="cta" onclick="treinoRapido()">Treino rápido (5)</button>
+  <button class="cta2" onclick="simulado()">Simulado cronometrado (20)</button>
+  <button class="cta2" onclick="treinoErros()">Só meus erros</button>
+ </div>
+ <div id="quiz"></div>
+</section>
+
+<section id="view-aprender" class="view">
+ <h2>Aprender jogando</h2>
+ <p class="sub">Lições curtas de preencher a lacuna. Acertou, ganhou XP. Errou, a explicação ensina e o tema volta na revisão.</p>
+ <div id="licoes" class="grid"></div>
+ <div id="licao-box"></div>
+</section>
+
+<section id="view-rotina" class="view">
+ <h2>Minha rotina de estudos</h2>
+ <div class="filtros">
+  <label>Concurso <select id="r-concurso"></select></label>
+  <label>Horas por dia <input id="r-horas" type="number" min="1" max="12" value="3"></label>
+  <label>Dias por semana <input id="r-dias" type="number" min="1" max="7" value="6"></label>
+  <label>Data da prova <input id="r-data" type="date"></label>
+  <button class="cta" onclick="gerarRotina()">Gerar rotina</button>
+  <button class="cta2" onclick="window.print()">Imprimir / salvar PDF</button>
+ </div>
+ <div id="rotina-box"></div>
+</section>
+
+<section id="view-mapas" class="view">
+ <h2>Mapa de calor do edital</h2>
+ <p class="sub">Peso de cada tema na prova (1 a 5), pela estrutura do edital e pelo perfil da banca. Estude primeiro o que vale mais.</p>
+ <div class="filtros"><label>Concurso <select id="m-concurso"></select></label></div>
+ <div id="mapa-box"></div>
+</section>
+
+<section id="view-bancas" class="view">
+ <h2>Raio-X das bancas</h2>
+ <div id="bancas-box" class="grid"></div>
+</section>
+
+<section id="view-pack" class="view">
+ <h2>Pack completo: Mapa + Material + Site</h2>
+ <p class="sub">O mapa mostra onde focar, o material ensina, o site treina e revisa. Juntos, cobrem o ciclo inteiro até a prova.</p>
+ <div class="grid" id="planos"></div>
+ <p class="mini">Acesso assistido após a compra na Kiwify, garantia de 7 dias. Conteúdo atualizado quando sair retificação do edital.</p>
+</section>
+</main>
+<footer>Trilha da Posse · material original de revisão para concursos · confira o edital oficial</footer>
+<script src="questoes.js"></script>
+<script src="conteudo.js"></script>
+<script src="app.js"></script>
+</body></html>
